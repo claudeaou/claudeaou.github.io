@@ -333,6 +333,38 @@ document.querySelectorAll(".js-apply").forEach(b=>b.addEventListener("click",ope
 document.querySelector("#closeModal").addEventListener("click",closeModal);
 modal.addEventListener("click",e=>{ if(e.target===modal) closeModal(); });
 
+// Auto-populate AOU University Email from Student ID
+const studentIdInput = form.querySelector('[name="student_id"]');
+const uniEmailInput = form.querySelector('[name="university_email"]');
+
+if (studentIdInput && uniEmailInput) {
+  let userEditedUniEmail = false;
+
+  uniEmailInput.addEventListener("input", () => {
+    const rawId = String(studentIdInput.value || "").replace(/\D/g, "");
+    const expected = rawId ? `s${rawId}eg@std.aou.edu.eg` : "";
+    if (uniEmailInput.value && uniEmailInput.value.toLowerCase() !== expected) {
+      userEditedUniEmail = true;
+    } else if (!uniEmailInput.value) {
+      userEditedUniEmail = false;
+    }
+  });
+
+  const syncUniEmail = () => {
+    if (userEditedUniEmail) return;
+    const digits = String(studentIdInput.value || "").replace(/\D/g, "");
+    if (digits) {
+      uniEmailInput.value = `s${digits}eg@std.aou.edu.eg`;
+    } else {
+      uniEmailInput.value = "";
+    }
+  };
+
+  studentIdInput.addEventListener("input", syncUniEmail);
+  studentIdInput.addEventListener("change", syncUniEmail);
+  studentIdInput.addEventListener("paste", () => setTimeout(syncUniEmail, 0));
+}
+
 facultySelect.addEventListener("change",()=>{
   fillMajors(facultySelect.value);
   saveDraft();

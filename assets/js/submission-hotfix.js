@@ -85,6 +85,13 @@
     data.user_agent = navigator.userAgent;
     data.form_version = "CBC-AOU-Founding-Team-v4";
 
+    if (data.student_id && (!data.university_email || !String(data.university_email).toLowerCase().endsWith("@std.aou.edu.eg"))) {
+      const cleanId = String(data.student_id).replace(/\D/g, "");
+      if (cleanId) {
+        data.university_email = `s${cleanId}eg@std.aou.edu.eg`;
+      }
+    }
+
     return data;
   }
 

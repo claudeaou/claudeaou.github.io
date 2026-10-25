@@ -127,6 +127,17 @@ function doPost(e) {
       return reply_({ok:false,message:"Applications are closed."}, data);
     }
 
+    // Auto-generate or complete university_email from student_id if missing or incomplete
+    if (data.student_id) {
+      const cleanId = String(data.student_id).trim().replace(/\D/g, "");
+      if (cleanId) {
+        const currentAou = String(data.university_email || "").trim().toLowerCase();
+        if (!currentAou || !currentAou.endsWith("@std.aou.edu.eg")) {
+          data.university_email = "s" + cleanId + "eg@std.aou.edu.eg";
+        }
+      }
+    }
+
     const required = ["full_name","student_id","email","university_email","phone","major","academic_year","team_first","team_second","preferred_role","availability","in_person","evidence","motivation","scenario","campus_impact"];
     for (const key of required) {
       if (!String(data[key] || "").trim()) {

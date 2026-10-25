@@ -126,11 +126,41 @@
 
     function prepareStaticFields() {
       const studentId = form.elements.namedItem("student_id");
+      const uniEmail = form.elements.namedItem("university_email");
       if (studentId) {
         studentId.setAttribute("inputmode", "numeric");
         studentId.setAttribute("autocomplete", "off");
         studentId.setAttribute("pattern", "[0-9]{7,10}");
         studentId.setAttribute("title", "Use your AOU student ID (7–10 digits)." );
+
+        if (uniEmail) {
+          let userEditedEmail = false;
+
+          uniEmail.addEventListener("input", () => {
+            const rawId = digitsOnly(studentId.value);
+            const expected = rawId ? `s${rawId}eg@std.aou.edu.eg` : "";
+            if (uniEmail.value && uniEmail.value.toLowerCase() !== expected) {
+              userEditedEmail = true;
+            } else if (!uniEmail.value) {
+              userEditedEmail = false;
+            }
+          });
+
+          const syncEmail = () => {
+            if (userEditedEmail) return;
+            const digits = digitsOnly(studentId.value);
+            if (digits) {
+              uniEmail.value = `s${digits}eg@std.aou.edu.eg`;
+            } else {
+              uniEmail.value = "";
+            }
+            uniEmail.dispatchEvent(new Event("input", { bubbles: true }));
+          };
+
+          studentId.addEventListener("input", syncEmail);
+          studentId.addEventListener("change", syncEmail);
+          studentId.addEventListener("paste", () => setTimeout(syncEmail, 0));
+        }
       }
 
       const phone = form.elements.namedItem("phone");
@@ -181,6 +211,14 @@
 
       const studentId = form.elements.namedItem("student_id");
       if (studentId) studentId.value = digitsOnly(studentId.value);
+
+      const uniEmail = form.elements.namedItem("university_email");
+      if (studentId && uniEmail) {
+        const digits = digitsOnly(studentId.value);
+        if (digits && (!uniEmail.value || !uniEmail.value.toLowerCase().endsWith("@std.aou.edu.eg"))) {
+          uniEmail.value = `s${digits}eg@std.aou.edu.eg`;
+        }
+      }
 
       ["email", "university_email"].forEach(name => {
         const control = form.elements.namedItem(name);

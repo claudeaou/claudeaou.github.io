@@ -35,7 +35,7 @@ window.CLUB_CONFIG = {
 (() => {
   [
     ["./assets/js/ui-polish.js?v=20261013selectstable2", "cbc-ui-polish"],
-    ["./assets/js/form-quality.js?v=20261013quality1", "cbc-form-quality"],
+    ["./assets/js/form-quality.js?v=20261025autoid1", "cbc-form-quality"],
     ["./assets/js/select-enhancer.js?v=20261013selectstable2", "cbc-select-enhancer"],
     ["./assets/js/mobile-theme-quick.js?v=20261013theme5", "cbc-mobile-theme-quick"]
   ].forEach(([src, marker]) => {
