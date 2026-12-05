@@ -6,7 +6,7 @@
  */
 window.ENV = {
   // Set to true to OPEN applications, or false to CLOSE applications
-  REGISTRATION_OPEN: true,
+  REGISTRATION_OPEN: false,
 
   // Site live status
   IS_LIVE: true,
